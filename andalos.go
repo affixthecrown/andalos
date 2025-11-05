@@ -4,6 +4,7 @@ import (
 	"database/sql"
 	"log"
 	"runtime"
+	"os"
 
 	"github.com/gotk3/gotk3/gdk"
 	"github.com/gotk3/gotk3/gtk"
@@ -28,7 +29,7 @@ func main() {
 	runtime.LockOSThread() // GTK must live on the main OS thread
 
 	// ---- DB ----
-	dsn := "brent:re4egusp@tcp(127.0.0.1:3306)/oldtown?parseTime=true&timeout=3s&readTimeout=3s&writeTimeout=3s"
+	dsn := os.Getenv("OLDTOWN_DSN")
 	var err error
 	db, err = sql.Open("mysql", dsn)
 	chkit(err)
